@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-gold: #e3aa3f;
+  --color-teal: #6fd3c7;
+}
+
+/* inline: these resolve on the element using them, so they follow body[data-weather] */
+@theme inline {
+  --color-ink: var(--text-primary);
+  --color-mute: var(--text-muted);
+  --color-glass: var(--glass-bg);
+  --color-glass-strong: var(--glass-bg-strong);
+  --color-rim: var(--glass-border);
+}
+
+:root {
+  --sky-top: #2f6fd1; --sky-mid: #6fa8e8; --sky-bottom: #eaf1f9;
+  --text-primary: #10151f; --text-muted: rgba(16,21,31,0.62);
+  --glass-bg: rgba(255,255,255,0.52); --glass-bg-strong: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.6); --scrim: rgba(8,14,28,0.05);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- weather scenes (set on <body data-weather="category-daypart">) ---- */
+body[data-weather="clear-day"] {
+  --sky-top: #2f6fd1; --sky-mid: #6fa8e8; --sky-bottom: #eaf1f9;
+  --text-primary: #10151f; --text-muted: rgba(16,21,31,0.62);
+  --glass-bg: rgba(255,255,255,0.52); --glass-bg-strong: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.6); --scrim: rgba(8,14,28,0.05);
+}
+
+body[data-weather="clear-night"] {
+  --sky-top: #060a17; --sky-mid: #131b34; --sky-bottom: #2a3358;
+  --text-primary: #f4f2ec; --text-muted: rgba(244,242,236,0.62);
+  --glass-bg: rgba(20,26,48,0.5); --glass-bg-strong: rgba(20,26,48,0.72);
+  --glass-border: rgba(255,255,255,0.14); --scrim: rgba(0,0,0,0.18);
+}
+
+body[data-weather="clouds-day"] {
+  --sky-top: #5c6f88; --sky-mid: #93a2b6; --sky-bottom: #d7dee6;
+  --text-primary: #12151b; --text-muted: rgba(18,21,27,0.62);
+  --glass-bg: rgba(255,255,255,0.5); --glass-bg-strong: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.55); --scrim: rgba(10,14,20,0.08);
+}
+
+body[data-weather="clouds-night"] {
+  --sky-top: #0d1119; --sky-mid: #232a38; --sky-bottom: #3a4356;
+  --text-primary: #f2f1ec; --text-muted: rgba(242,241,236,0.62);
+  --glass-bg: rgba(24,28,38,0.52); --glass-bg-strong: rgba(24,28,38,0.74);
+  --glass-border: rgba(255,255,255,0.13); --scrim: rgba(0,0,0,0.2);
+}
+
+body[data-weather="rain-day"] {
+  --sky-top: #313c49; --sky-mid: #4d5c6b; --sky-bottom: #7b8b98;
+  --text-primary: #101418; --text-muted: rgba(16,20,24,0.64);
+  --glass-bg: rgba(255,255,255,0.46); --glass-bg-strong: rgba(255,255,255,0.68);
+  --glass-border: rgba(255,255,255,0.5); --scrim: rgba(6,10,16,0.12);
+}
+
+body[data-weather="rain-night"] {
+  --sky-top: #05070c; --sky-mid: #131a24; --sky-bottom: #253141;
+  --text-primary: #edf0f3; --text-muted: rgba(237,240,243,0.62);
+  --glass-bg: rgba(16,20,28,0.55); --glass-bg-strong: rgba(16,20,28,0.76);
+  --glass-border: rgba(255,255,255,0.12); --scrim: rgba(0,0,0,0.25);
+}
+
+body[data-weather="storm-day"],
+body[data-weather="storm-night"] {
+  --sky-top: #060810; --sky-mid: #1c2130; --sky-bottom: #363d4d;
+  --text-primary: #eef0f4; --text-muted: rgba(238,240,244,0.64);
+  --glass-bg: rgba(14,16,24,0.55); --glass-bg-strong: rgba(14,16,24,0.78);
+  --glass-border: rgba(255,255,255,0.12); --scrim: rgba(0,0,0,0.3);
+}
+
+body[data-weather="snow-day"] {
+  --sky-top: #7891ab; --sky-mid: #aebfd0; --sky-bottom: #eef3f7;
+  --text-primary: #10151f; --text-muted: rgba(16,21,31,0.62);
+  --glass-bg: rgba(255,255,255,0.55); --glass-bg-strong: rgba(255,255,255,0.76);
+  --glass-border: rgba(255,255,255,0.65); --scrim: rgba(8,14,28,0.05);
+}
+
+body[data-weather="snow-night"] {
+  --sky-top: #101726; --sky-mid: #212e42; --sky-bottom: #3c4c66;
+  --text-primary: #f4f2ec; --text-muted: rgba(244,242,236,0.62);
+  --glass-bg: rgba(22,28,42,0.52); --glass-bg-strong: rgba(22,28,42,0.74);
+  --glass-border: rgba(255,255,255,0.15); --scrim: rgba(0,0,0,0.2);
+}
+
+body[data-weather="fog-day"] {
+  --sky-top: #9aa3ab; --sky-mid: #c1c8ce; --sky-bottom: #e6eaed;
+  --text-primary: #14181c; --text-muted: rgba(20,24,28,0.62);
+  --glass-bg: rgba(255,255,255,0.55); --glass-bg-strong: rgba(255,255,255,0.76);
+  --glass-border: rgba(255,255,255,0.6); --scrim: rgba(10,14,18,0.06);
+}
+
+body[data-weather="fog-night"] {
+  --sky-top: #14181e; --sky-mid: #2b323b; --sky-bottom: #454f5a;
+  --text-primary: #f0efec; --text-muted: rgba(240,239,236,0.6);
+  --glass-bg: rgba(24,28,34,0.52); --glass-bg-strong: rgba(24,28,34,0.74);
+  --glass-border: rgba(255,255,255,0.13); --scrim: rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background: var(--sky-bottom);
+  transition: color 0.6s var(--ease-out);
+}
+
+.sky-gradient {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+  transition: background 1.2s var(--ease-out);
+}
+.sky-vignette { background: radial-gradient(ellipse at 50% 120%, var(--scrim), transparent 60%), linear-gradient(180deg, transparent 60%, var(--scrim)); }
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 24px 60px -24px rgba(6, 12, 30, 0.5);
+  transition: background 0.6s var(--ease-out), border-color 0.6s var(--ease-out);
+}
+.glass-strong { background: var(--glass-bg-strong); }
+
+.skeleton {
+  position: relative;
+  color: transparent !important;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  overflow: hidden;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+  animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { animation: none; }
+}

@@ -1,65 +1,61 @@
-# Sky & Salah — Weather and Prayer Times Dashboard
+# Sky & Salah — Weather and Prayer Times
 
-A responsive weather dashboard that integrates live meteorological forecasts with accurate Islamic prayer timings for global locations. The dynamic visual interface features weather-reactive background canvas animations representing diverse atmospheric conditions, including clear skies, clouds, precipitation, fog, and electrical storms.
+A live weather dashboard and an accurate prayer-time tracker in one calm, glassy interface. The background is an
+animated canvas sky that follows the real weather and the time of day: sun or moon, drifting clouds, rain, snow,
+fog, twinkling stars and lightning.
 
 **Live demo:** https://weather-forecast-pro.onrender.com/
 
-## Key Features
+## Features
 
-- **Real-Time Meteorology**: Delivers current environmental metrics, including ambient temperature, apparent temperature, relative humidity, wind speed, and precipitation probability for searched locations.
-- **Extended Forecasting**: Provides comprehensive 7-day meteorological forecast data.
-- **Prayer Timings Integration**: Calculates daily timings for Fajr, Dhuhr, Asr, Maghrib, and Isha, accompanied by a dynamic countdown to the upcoming prayer and a progress indicator monitoring the current prayer interval.
-- **Dual Calendar Display**: Synchronizes Gregorian dates with corresponding Islamic Hijri date indicators.
-- **Reactive Visual Environment**: Renders animated canvas elements—such as solar glows, lunar phases, starry night skies, precipitation, and fog—based on live atmospheric data and local time of day.
-- **Geolocation Services**: Automatically resolves user coordinates upon application load, supported by manual city search capabilities.
-- **Unit Preferences**: Implements a persistent Celsius and Fahrenheit temperature conversion toggle.
-- **User Experience Enhancements**: Incorporates loading skeletons, notification toasts, and reduced-motion accessibility accommodations.
+- **Current conditions**: temperature (animated count-up), feels-like, humidity, wind, rain chance, today's high/low, sunrise and sunset
+- **Next 24 hours**: hourly temperature, conditions and rain chance
+- **7-day outlook**: range bars that compare each day against the whole week. Rain icons are only shown when the rain chance supports them
+- **Prayer times**: Fajr, Dhuhr, Asr, Maghrib and Isha (University of Islamic Sciences, Karachi method), a live countdown to the next prayer with a progress ring, plus sunrise and the Hijri date
+- **City search with suggestions** as you type (keyboard navigation supported), or one-tap **geolocation**
+- **Local clock**: date and time shown in the searched city's own timezone
+- **Saved cities**: star a city to pin it as a chip (stored in your browser)
+- **°C / °F** toggle that's remembered between visits
+- Loading skeletons, toasts, responsive layout and `prefers-reduced-motion` support
 
-## Technology Stack
+## Tech stack
 
-Built using standard vanilla web technologies—HTML5, CSS3, and modern JavaScript—requiring no complex build steps, package managers, or external framework dependencies.
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Motion · Lucide icons · HTML Canvas
 
-**Integrated Public APIs:**
+**APIs (free, no keys needed)**
+- [Open-Meteo](https://open-meteo.com/): forecast and city geocoding
+- [Al Adhan](https://aladhan.com/prayer-times-api): prayer times and Hijri date
+- [BigDataCloud](https://www.bigdatacloud.com/): reverse geocoding for "use my location"
 
-- **Open-Meteo**: Utilized for meteorological forecasts and geographic coordinate resolution.
-- **Al Adhan**: Utilized for Islamic prayer time calculations and Hijri calendar data.
-- **BigDataCloud**: Utilized for reverse geocoding to support automated location detection.
-
-## Local Execution
-
-Because the application consists entirely of static assets, no compilation or software installation is required.
-
-Clone the repository and access the project directory:
+## Run locally
 
 ```bash
 git clone https://github.com/Hassan-Shahzad2/Weather_Forecast_Pro.git
 cd Weather_Forecast_Pro
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
 ```
 
-To run the application, open the `index.html` file directly in any modern web browser, or initiate a local HTTP server:
+## Deploy (Render static site)
 
-```bash
-python3 -m http.server 8000
+- **Build command:** `npm install && npm run build`
+- **Publish directory:** `dist`
+
+No environment variables are needed.
+
+## Project structure
+
+```
+src/
+  App.tsx         layout, search, cards, forecast, prayer countdown
+  weather.ts      API calls, weather codes, time helpers
+  SkyCanvas.tsx   animated weather sky
+  icons.tsx       weather and brand icons
+  index.css       Tailwind + per-weather sky palettes
+public/           favicons and web manifest
 ```
 
-Access the local instance by navigating to `http://localhost:8000`.
+## Author
 
-## Deployment
-
-Designed as a static web application, the project can be deployed seamlessly across static hosting providers such as Render, GitHub Pages, Netlify, or Vercel. The deployment process requires no environment variables or build commands, with the publication root mapped directly to the repository base.
-
-## Project Structure
-
-```text
-├── index.html
-├── style.css
-├── script.js
-├── favicon.svg / favicon.ico / favicon-*.png
-├── apple-touch-icon.png
-├── android-chrome-*.png
-└── site.webmanifest
-```
-
-## License
-
-This project is made available for educational and developmental purposes.
+**Muhammad Hassan Shahzad** — [GitHub](https://github.com/Hassan-Shahzad2) · [LinkedIn](https://www.linkedin.com/in/muhammad-hassan-shahzad-182439388) · contact.hassanshahzad@gmail.com
